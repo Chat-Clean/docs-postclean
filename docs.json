@@ -379,7 +379,8 @@
               {
                 "group": "Conta",
                 "pages": [
-                  "knowledge-base/settings/plans-and-billing"
+                  "knowledge-base/settings/plans-and-billing",
+                  "knowledge-base/settings/credits"
                 ]
               }
             ]

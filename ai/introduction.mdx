@@ -35,7 +35,7 @@ O servidor oferece 82 ferramentas. Veja a [referência de ferramentas](/ai/tools
 ## Como funciona
 
 <Note>
-  O MCP precisa de uma conta com acesso ao app (assinatura ativa). Veja [Planos e cobrança](/knowledge-base/settings/plans-and-billing).
+  O MCP precisa de uma conta com acesso ao app (assinatura ativa ou teste grátis) num plano que inclua o MCP: **Profissional**, **Max** ou **Agência**. Veja [Planos e cobrança](/knowledge-base/settings/plans-and-billing).
 </Note>
 
 <Steps>
@@ -86,6 +86,9 @@ Veja [Membros e permissões](/knowledge-base/settings/members-and-permissions) e
 ## Solução de problemas
 
 <AccordionGroup>
+  <Accordion title="HTTP 403: Your plan does not include this feature">
+    O assistente recebe a mensagem `Your plan does not include this feature. Upgrade to use it.`: a conta tem assinatura, mas o plano não inclui o MCP. O dono da conta pode subir para o **Profissional** ou um plano maior em [Planos e cobrança](/knowledge-base/settings/plans-and-billing). A conexão continua configurada e volta a funcionar depois do upgrade.
+  </Accordion>
   <Accordion title="HTTP 402: Active subscription required">
     A autorização OAuth é válida e a configuração está certa, mas a conta não tem assinatura ativa. Abra o [PostClean](https://app.postclean.com.br), escolha um plano e conecte o servidor MCP de novo.
   </Accordion>
