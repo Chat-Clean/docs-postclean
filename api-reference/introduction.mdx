@@ -56,6 +56,20 @@ A conta dona do workspace precisa de uma assinatura ativa ou de um período de t
 }
 ```
 
+## Recursos do plano
+
+A API e o [servidor MCP](/ai/introduction) fazem parte dos planos **Profissional**, **Max** e **Agência**. Num plano sem o recurso, toda requisição retorna `403` com o recurso que falta e o endereço para trocar de plano:
+
+```json
+{
+  "message": "Your plan does not include this feature. Upgrade to use it.",
+  "feature": "api",
+  "upgrade_url": "https://app.postclean.com.br/settings/account/billing"
+}
+```
+
+O mesmo `403` volta quando um endpoint usa um recurso que o plano não tem: `webhooks` nos endpoints de webhooks, `repurpose` nos de repurposes e `approvals` nos de notas de post. Trate o erro pelo campo `feature`, não pelo texto de `message`. Veja [Planos e cobrança](/knowledge-base/settings/plans-and-billing).
+
 ## Recursos de IA
 
 As ferramentas de escrita e de imagem com IA existem só no app web. A API não tem endpoint de IA, e criar um post pela API nunca chama a IA. Um repost pode encurtar com IA uma legenda longa demais para um destino (veja [Criar repurpose](/api-reference/repurposes/create-repurpose)).
@@ -86,7 +100,7 @@ A API usa os códigos de status HTTP padrão e sempre responde em JSON com um `m
 | `204` | Sucesso sem corpo (exclusões, exceto [Remover repetição do post](/api-reference/recurrence/remove-post-recurrence), e reordenação da fila) |
 | `401` | Chave de API ausente, inválida ou expirada (`Token expired.`) |
 | `402` | Sem assinatura ativa (`Active subscription required.`) |
-| `403` | Não permitido: o dono da chave não é administrador do workspace (`Insufficient workspace permissions.`), ou a ação não é permitida para esse recurso |
+| `403` | Não permitido: o dono da chave não é administrador do workspace (`Insufficient workspace permissions.`), o plano não inclui o recurso (com `feature` e `upgrade_url`, veja [Recursos do plano](#recursos-do-plano)), ou a ação não é permitida para esse recurso |
 | `404` | O recurso não existe neste workspace |
 | `409` | Outra alteração no mesmo post ou na mesma fila de canal está em andamento. Repita a requisição |
 | `422` | A validação falhou, ou a ação não combina com o estado do recurso (por exemplo, editar ou excluir um post que já foi enviado) |

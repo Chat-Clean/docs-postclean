@@ -379,7 +379,8 @@
               {
                 "group": "Conta",
                 "pages": [
-                  "knowledge-base/settings/plans-and-billing"
+                  "knowledge-base/settings/plans-and-billing",
+                  "knowledge-base/settings/credits"
                 ]
               }
             ]
@@ -397,7 +398,7 @@
     "links": [
       {
         "label": "Suporte",
-        "href": "mailto:contato@chatclean.com.br"
+        "href": "mailto:suporte@postclean.com.br"
       }
     ],
     "primary": {
