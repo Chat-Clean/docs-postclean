@@ -65,7 +65,8 @@ A primeira assinatura começa com **7 dias grátis**. O cartão é pedido na con
 
 O acesso ao app vem de uma destas situações:
 
-- **Assinatura**: você escolhe o plano (nas etapas de boas-vindas, em **Escolha seu plano**, ou na página de cobrança) e paga no Stripe Checkout, que pede um cartão. A assinatura nova é mensal.
+- **Assinatura**: você escolhe o plano (nas etapas de boas-vindas, em **Escolha seu plano**, ou na página de cobrança) e paga no Stripe Checkout, que pede um cartão. A assinatura nova é mensal. Se a conta já tem mais workspaces, usuários ou redes do que um plano permite (por exemplo, depois de um teste num plano maior), esse plano fica bloqueado e o PostClean mostra **Liberar espaço**: ali você abre cada workspace para apagá-lo ou remover membros e redes nas configurações dele, e depois volta em **Voltar para os planos**. Nada é apagado sozinho.
+- Só existe uma assinatura por conta. Se o pagamento for feito duas vezes (por exemplo, em duas abas abertas ao mesmo tempo), uma das duas assinaturas é cancelada na hora e o valor dela é devolvido no cartão.
 - **Conta cortesia**: a equipe do PostClean pode liberar uma conta sem cobrança. A página de cobrança mostra **Conta cortesia**, o plano liberado e até quando (ou que não tem data para acabar).
 
 Enquanto o dono da conta não conclui o checkout, os membros da conta veem **Aguardando o dono da conta**. A página se atualiza sozinha quando a assinatura fica ativa.
@@ -87,8 +88,10 @@ Se a renovação não for paga, a página mostra **Pagamento em atraso** com **A
 
 Clique em **Mudar plano** e escolha outro plano. O plano atual aparece marcado como **Plano atual**.
 
-- **Subir de plano** vale na hora. A diferença proporcional aos dias que faltam no período entra na próxima fatura, e a cota de créditos do plano novo também vale na hora.
-- **Descer de plano** só é possível quando a conta cabe nos limites do plano novo. Se você tiver mais workspaces, usuários ou redes do que ele permite, o PostClean avisa quantos tem e pede para remover os extras antes de trocar. Nada é apagado sozinho.
+- **Subir de plano** vale na hora. A diferença proporcional aos dias que faltam no período é cobrada no cartão no mesmo momento, e a cota de créditos do plano novo também vale na hora. Se o cartão recusar a cobrança, o plano não muda e o PostClean avisa para atualizar o cartão.
+- **Descer de plano** também vale na hora, sem devolução do período já pago. A próxima cobrança já vem no valor do plano novo.
+- Durante o teste grátis, trocar de plano não cobra nada.
+- Descer só é possível quando a conta cabe nos limites do plano novo. Se você tiver mais workspaces, usuários ou redes do que ele permite, o PostClean avisa quantos tem e pede para remover os extras antes de trocar. Nada é apagado sozinho.
 
 Quando um recurso sai do plano, ele fica travado com o aviso **Fora do seu plano**. Os dados dele continuam guardados, mas o que roda em segundo plano para: webhooks, repost, automações, envio ao CRM e o link da planilha de contatos. Chaves de API e conexões MCP continuam existindo, mas param de funcionar até você voltar a um plano que inclua o recurso.
 
