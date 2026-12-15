@@ -102,7 +102,7 @@ Veja [Membros e permissões](/knowledge-base/settings/members-and-permissions) e
     A conexão está ligada a um workspace ao qual você não tem mais acesso. Conecte de novo e escolha um workspace do qual você faz parte.
   </Accordion>
   <Accordion title="O servidor aparece como “Failed to connect”">
-    Rode o teste de conexão que o seu assistente oferece (por exemplo `claude mcp list` ou `devin mcp list`). O status HTTP do teste mostra qual é o caso: `402` → veja acima; `401` → autentique de novo; `403` → veja os dois itens de 403 acima (use OAuth, não chave de API; ou conecte de novo a um workspace do qual você faz parte); qualquer outro → escreva para [contato@chatclean.com.br](mailto:contato@chatclean.com.br).
+    Rode o teste de conexão que o seu assistente oferece (por exemplo `claude mcp list` ou `devin mcp list`). O status HTTP do teste mostra qual é o caso: `402` → veja acima; `401` → autentique de novo; `403` → veja os dois itens de 403 acima (use OAuth, não chave de API; ou conecte de novo a um workspace do qual você faz parte); qualquer outro → escreva para [suporte@postclean.com.br](mailto:suporte@postclean.com.br).
   </Accordion>
   <Accordion title="O navegador não abre durante o login">
     Alguns clientes imprimem a URL de autorização no terminal em vez de abrir o navegador quando rodam por SSH ou dentro de um container. Copie a URL para um navegador local, conclua o fluxo e o assistente recebe o retorno sozinho. Se a porta de retorno estiver bloqueada, use um cliente que conclua o OAuth localmente ou use o PostClean pela [API REST](/api-reference/introduction) com uma chave de API (só admins do workspace).
