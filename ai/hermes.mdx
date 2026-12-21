@@ -28,7 +28,7 @@ Esta página trata do **Hermes como cliente MCP**: você aponta o Hermes para o 
 Use exatamente esta URL. Não coloque barra no final. Não cole uma URL de autorização OAuth. Não use `/api`.
 
 ```
-https://app.postclean.com.br/mcp/trypost
+https://app.postclean.com.br/mcp/postclean
 ```
 
 Deixe o transporte no padrão do Hermes (Streamable HTTP). Não defina `transport: sse`.
@@ -44,7 +44,7 @@ Escolha **um** jeito de adicionar o servidor. Não rode `login` depois de um `ad
     **Pelo CLI.** O [`hermes mcp add`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands) grava o servidor e já conecta (essa conexão é o primeiro OAuth). Dê tempo para o teste de conexão esperar o login no navegador:
 
     ```bash
-    hermes mcp add postclean --url https://app.postclean.com.br/mcp/trypost --auth oauth --connect-timeout 300
+    hermes mcp add postclean --url https://app.postclean.com.br/mcp/postclean --auth oauth --connect-timeout 300
     ```
 
     O `--auth` só aceita `oauth` ou `header`. Use **`oauth`**.
@@ -102,7 +102,7 @@ Escolha **um** jeito de adicionar o servidor. Não rode `login` depois de um `ad
 
 O MCP do PostClean aceita **somente OAuth**: um login no navegador com o escopo `mcp:use`. No Hermes, isso é `auth: oauth`. O Hermes cuida de [descoberta, Dynamic Client Registration, PKCE, troca de token e renovação](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp).
 
-Os Personal Access Tokens criados em **Configurações → API Keys** funcionam na [API REST](/api-reference/introduction), não em `/mcp/trypost`.
+Os Personal Access Tokens criados em **Configurações → API Keys** funcionam na [API REST](/api-reference/introduction), não em `/mcp/postclean`.
 
 <Warning>
   Não passe `--auth header` e não coloque `Authorization: Bearer …` em `headers`. Uma chave de API colada ali retorna `403 MCP OAuth authorization required`.
@@ -142,7 +142,7 @@ Configuração equivalente à que o `hermes mcp add` grava, no [formato HTTP com
 ```yaml
 mcp_servers:
   postclean:
-    url: "https://app.postclean.com.br/mcp/trypost"
+    url: "https://app.postclean.com.br/mcp/postclean"
     auth: oauth
 ```
 
@@ -202,7 +202,7 @@ Ordem de tentativa, segundo o guia [OAuth over SSH](https://hermes-agent.nousres
   ```yaml
   mcp_servers:
     postclean:
-      url: "https://app.postclean.com.br/mcp/trypost"
+      url: "https://app.postclean.com.br/mcp/postclean"
       auth: oauth
       oauth:
         redirect_port: 8765
@@ -230,7 +230,7 @@ Ordem de tentativa, segundo o guia [OAuth over SSH](https://hermes-agent.nousres
 
 | Comando | O que faz |
 |---------|----------------|
-| `hermes mcp add postclean --url https://app.postclean.com.br/mcp/trypost --auth oauth --connect-timeout 300` | Grava o servidor e roda o OAuth durante o teste de conexão |
+| `hermes mcp add postclean --url https://app.postclean.com.br/mcp/postclean --auth oauth --connect-timeout 300` | Grava o servidor e roda o OAuth durante o teste de conexão |
 | `hermes mcp login postclean` | Apaga o token guardado e roda o OAuth de novo (ou pela primeira vez, depois de adicionar só pelo YAML) |
 | `hermes mcp reauth postclean` | O mesmo que `login`, para um servidor (`--all` passa por todos os servidores OAuth) |
 | `hermes mcp list` | Mostra os servidores configurados |
