@@ -23,7 +23,7 @@ Esta página trata do **Devin como cliente MCP**: você aponta o Devin para o Po
 Use exatamente esta URL. Não coloque barra no final. Não cole `/api`, uma URL de autorização OAuth ou `https://mcp.devin.ai/mcp`.
 
 ```
-https://app.postclean.com.br/mcp/trypost
+https://app.postclean.com.br/mcp/postclean
 ```
 
 O transporte é **HTTP** (Streamable HTTP). Não escolha **SSE** nem **STDIO**.
@@ -54,7 +54,7 @@ Usar o nome de campo errado (`url` em vez de `serverUrl`, ou o contrário) faz o
     | **Server Name** | `PostClean` |
     | **Short Description** (opcional) | `Agende e publique posts nas redes sociais com o PostClean` |
     | **Transport** | **HTTP** |
-    | **Server URL** | `https://app.postclean.com.br/mcp/trypost` |
+    | **Server URL** | `https://app.postclean.com.br/mcp/postclean` |
     | **Authentication** | **OAuth** |
     | **Access** | **Personal** |
 
@@ -82,7 +82,7 @@ Usar o nome de campo errado (`url` em vez de `serverUrl`, ou o contrário) faz o
 
 ## Autenticação
 
-O MCP do PostClean aceita **somente OAuth**: um login no navegador com o escopo `mcp:use`. Os Personal Access Tokens criados em **Configurações → API Keys** funcionam na [API REST](/api-reference/introduction), não em `/mcp/trypost`.
+O MCP do PostClean aceita **somente OAuth**: um login no navegador com o escopo `mcp:use`. Os Personal Access Tokens criados em **Configurações → API Keys** funcionam na [API REST](/api-reference/introduction), não em `/mcp/postclean`.
 
 <Warning>
   Se o Devin oferecer **Auth Header**, um bearer token ou um campo de chave de API do PostClean, deixe em branco e escolha **OAuth**. Uma chave de API colada ali retorna `403 MCP OAuth authorization required`.
@@ -126,7 +126,7 @@ Diferente do Cascade, o Devin Local e o CLI **pedem confirmação antes de cada 
 <Steps>
   <Step title="Adicione o servidor">
     ```bash
-    devin mcp add postclean https://app.postclean.com.br/mcp/trypost
+    devin mcp add postclean https://app.postclean.com.br/mcp/postclean
     ```
 
     O escopo padrão é **local**: `.devin/mcp_config.local.json` (ignorado pelo git). Mude o escopo com `-s`:
@@ -173,7 +173,7 @@ JSON equivalente (sem cabeçalho `Authorization`, sem `serverUrl`):
 {
   "mcpServers": {
     "postclean": {
-      "url": "https://app.postclean.com.br/mcp/trypost",
+      "url": "https://app.postclean.com.br/mcp/postclean",
       "transport": "http"
     }
   }
@@ -202,7 +202,7 @@ O agente legado **Cascade** ainda usa um arquivo separado e `"serverUrl"`. Em or
     {
       "mcpServers": {
         "postclean": {
-          "serverUrl": "https://app.postclean.com.br/mcp/trypost"
+          "serverUrl": "https://app.postclean.com.br/mcp/postclean"
         }
       }
     }
@@ -227,7 +227,7 @@ O agente legado **Cascade** ainda usa um arquivo separado e `"serverUrl"`. Em or
 
 <AccordionGroup>
   <Accordion title="Adicionei mcp.devin.ai ou uma chave cog_">
-    Esse é o [próprio servidor MCP do Devin](https://docs.devin.ai/work-with-devin/devin-mcp) (o Devin como tool para outros clientes). Remova. A URL do PostClean é `https://app.postclean.com.br/mcp/trypost`, com OAuth: sem chave de API do Devin e sem chave de API do PostClean.
+    Esse é o [próprio servidor MCP do Devin](https://docs.devin.ai/work-with-devin/devin-mcp) (o Devin como tool para outros clientes). Remova. A URL do PostClean é `https://app.postclean.com.br/mcp/postclean`, com OAuth: sem chave de API do Devin e sem chave de API do PostClean.
   </Accordion>
   <Accordion title="A opção Add a custom MCP não aparece">
     Você precisa da permissão **Manage MCP Servers**. Peça a um administrador da organização ou use **Suggest MCP Integration**. A mesma permissão é necessária para concluir o OAuth no Cloud.
@@ -265,7 +265,7 @@ O agente legado **Cascade** ainda usa um arquivo separado e `"serverUrl"`. Em or
     Por SSH ou dentro de um container, o `devin mcp login` mostra a URL de autorização em vez de abrir o navegador. Copie a URL para um navegador local, escolha o workspace, clique em **Autorizar** e o CLI recebe o callback. Se a porta de loopback estiver bloqueada, conclua o OAuth numa máquina que consiga receber o callback ou use a [API REST](/api-reference/introduction) com uma chave de API (só administradores do workspace).
   </Accordion>
   <Accordion title="O time Enterprise bloqueou o servidor">
-    Um administrador do Devin pode desativar o MCP, exigir que ele seja ativado nas configurações do time ou liberar só alguns servidores. No Enterprise, o Cascade fica desligado até um administrador ativá-lo. Se o PostClean nunca conectar num plano Teams / Enterprise, peça a um administrador para liberar um servidor custom HTTP em `https://app.postclean.com.br/mcp/trypost`.
+    Um administrador do Devin pode desativar o MCP, exigir que ele seja ativado nas configurações do time ou liberar só alguns servidores. No Enterprise, o Cascade fica desligado até um administrador ativá-lo. Se o PostClean nunca conectar num plano Teams / Enterprise, peça a um administrador para liberar um servidor custom HTTP em `https://app.postclean.com.br/mcp/postclean`.
   </Accordion>
 </AccordionGroup>
 

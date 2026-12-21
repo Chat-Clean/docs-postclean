@@ -27,7 +27,7 @@ O [Perplexity](https://www.perplexity.ai) aceita conectores MCP remotos personal
     | Campo | Valor |
     |-------|-------|
     | **Name** | `PostClean` |
-    | **MCP Server URL** | `https://app.postclean.com.br/mcp/trypost` |
+    | **MCP Server URL** | `https://app.postclean.com.br/mcp/postclean` |
     | **Authentication** | **OAuth 2.0** (deixe Client ID / Secret em branco: o PostClean usa Dynamic Client Registration) |
     | **Transport** | Streamable HTTP, se aparecer (prefira ao SSE; costuma ser detectado sozinho) |
 
@@ -48,11 +48,11 @@ O [Perplexity](https://www.perplexity.ai) aceita conectores MCP remotos personal
 </Steps>
 
 <Note>
-  O Perplexity acessa o servidor MCP a partir da nuvem dele, por HTTPS. O endpoint `https://app.postclean.com.br/mcp/trypost` funciona sem nenhuma configuração extra.
+  O Perplexity acessa o servidor MCP a partir da nuvem dele, por HTTPS. O endpoint `https://app.postclean.com.br/mcp/postclean` funciona sem nenhuma configuração extra.
 </Note>
 
 <Warning>
-  Escolha **OAuth 2.0** no conector. O PostClean recusa Personal Access Tokens em `/mcp/trypost`, então o modo de autenticação "API Key" do Perplexity não funciona com o MCP do PostClean.
+  Escolha **OAuth 2.0** no conector. O PostClean recusa Personal Access Tokens em `/mcp/postclean`, então o modo de autenticação "API Key" do Perplexity não funciona com o MCP do PostClean.
 </Warning>
 
 <Accordion title="Conectores Enterprise / de organização">

@@ -11,7 +11,7 @@
 | --- | --- |
 | App | `https://postclean.com.br` |
 | API REST | `https://postclean.com.br/api` |
-| Servidor MCP | `https://postclean.com.br/mcp/trypost` (o caminho é esse mesmo) |
+| Servidor MCP | `https://postclean.com.br/mcp/postclean` (`/mcp/trypost` continua como alias antigo) |
 | Suporte | `contato@chatclean.com.br` |
 
 Nos guias de clientes de IA, o nome do servidor MCP é `postclean`.

@@ -76,6 +76,7 @@ O fluxo começa em **Início** (com o gatilho ao lado) e termina em **Fim da con
 | Bloco | O que faz |
 | --- | --- |
 | **Mensagem** | "Texto com até 3 botões." |
+| **Carrossel** | "Cards que rolam de lado, cada um com até 3 botões." |
 | **Pergunta** | "Pede um dado e guarda a resposta." |
 | **Condição** | "Divide o fluxo em Sim e Não." |
 | **Esperar** | "Espera antes do próximo bloco." |
@@ -92,6 +93,21 @@ Escreva o **Texto** (até 640 caracteres) e adicione até 3 botões com **Adicio
 
 - **Abrir um link**: abre o **Link** (precisa começar com `https://`), com o clique contado.
 - **Seguir o fluxo**: abre um caminho novo, "Ao tocar em …". O fluxo espera o toque da pessoa para continuar por ali.
+
+### Carrossel
+
+O bloco **Carrossel** manda no direct vários cards lado a lado, que a pessoa rola para o lado como no Instagram. É bom para mostrar produtos, serviços ou opções, cada um com a sua imagem e o seu botão.
+
+Cada card tem:
+
+- **Título**: obrigatório, até 80 caracteres.
+- **Subtítulo (opcional)**: até 80 caracteres.
+- **Link da imagem (opcional)**: o endereço público de uma imagem, começando com `https://`. Fica melhor na proporção 1,91:1.
+- Até 3 botões, com **Texto do botão** de até 20 caracteres. Cada botão tem a mesma ação da **Mensagem**: **Abrir um link** (precisa começar com `https://`, com o clique contado) ou **Seguir o fluxo** (abre um caminho novo, "Ao tocar em …").
+
+Um carrossel tem de 1 a 10 cards ("Adicione pelo menos um card." e "Use até 10 cards."). Na **Pré-visualização**, os cards aparecem em fila e mostram quantos você já usa ("3 de 10 cards"). Clique num card para editar, e use **Adicionar card**, **Mover para a esquerda**, **Mover para a direita** e **Remover card** para montar a sequência. Um card com erro fica com a borda vermelha.
+
+O **Título** e o **Subtítulo** aceitam as variáveis e são cortados em 80 caracteres no envio. Como na **Mensagem**, se algum botão seguir o fluxo e não houver bloco depois, o fluxo espera a pessoa tocar.
 
 ### Pergunta
 

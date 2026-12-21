@@ -40,7 +40,7 @@ O servidor oferece 82 ferramentas. Veja a [referência de ferramentas](/ai/tools
 
 <Steps>
   <Step title="Adicione o servidor MCP do PostClean no seu assistente">
-    Na configuração de MCP do assistente, adicione um servidor HTTP remoto apontando para `https://app.postclean.com.br/mcp/trypost`. Cada guia de cliente, no fim desta página, traz o comando ou o arquivo de configuração exato.
+    Na configuração de MCP do assistente, adicione um servidor HTTP remoto apontando para `https://app.postclean.com.br/mcp/postclean`. Cada guia de cliente, no fim desta página, traz o comando ou o arquivo de configuração exato.
 
     No app, **Configurações → MCP** mostra a mesma URL em **Copie a URL do servidor PostClean** (botão **Copiar URL**), atalhos para o Claude e o ChatGPT e, em **Outros apps**, o **Nome**, a **URL do servidor** e o **Config** prontos para Cursor, VS Code, Claude Code e qualquer cliente que leia um config `mcpServers`. O nome do servidor é só um rótulo: o app sugere `PostClean`, e estes guias usam `postclean`.
   </Step>
@@ -55,11 +55,11 @@ O servidor oferece 82 ferramentas. Veja a [referência de ferramentas](/ai/tools
 ## URL do servidor
 
 ```
-https://app.postclean.com.br/mcp/trypost
+https://app.postclean.com.br/mcp/postclean
 ```
 
 <Note>
-  O caminho termina mesmo em `/mcp/trypost`. O PostClean é construído sobre o TryPost, de código aberto, e mantém o mesmo caminho do servidor.
+  O endereço antigo, `https://app.postclean.com.br/mcp/trypost`, continua funcionando. Quem já conectou um assistente por ele não precisa fazer nada, mas em conexões novas use `/mcp/postclean`.
 </Note>
 
 ## Autenticação
@@ -69,7 +69,7 @@ O servidor MCP do PostClean usa **OAuth 2.1** com Dynamic Client Registration (D
 Cada conexão fica presa ao workspace escolhido na tela de consentimento ("Esta conexão terá acesso somente ao workspace selecionado."). Para trabalhar em outro workspace, conecte de novo e escolha esse workspace. Os assistentes conectados ficam em **Configurações → MCP** do workspace, onde você também pode desconectá-los.
 
 <Warning>
-  As chaves de **Configurações → API Keys** autenticam apenas a [API REST](/api-reference/introduction). Elas **não** são aceitas em `/mcp/trypost`. O MCP exige uma autorização OAuth com o escopo `mcp:use` (login no navegador a partir de um cliente compatível).
+  As chaves de **Configurações → API Keys** autenticam apenas a [API REST](/api-reference/introduction). Elas **não** são aceitas em `/mcp/postclean`. O MCP exige uma autorização OAuth com o escopo `mcp:use` (login no navegador a partir de um cliente compatível).
 </Warning>
 
 ## Permissões

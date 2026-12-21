@@ -23,7 +23,7 @@ Esta página trata dos **conectores do chat do Grok**. Ela não cobre o [Grok Bu
 Use exatamente esta URL. Não coloque barra no final. Não cole uma URL de autorização OAuth.
 
 ```
-https://app.postclean.com.br/mcp/trypost
+https://app.postclean.com.br/mcp/postclean
 ```
 
 ## Configuração
@@ -42,7 +42,7 @@ https://app.postclean.com.br/mcp/trypost
     Cole a URL do servidor MCP:
 
     ```
-    https://app.postclean.com.br/mcp/trypost
+    https://app.postclean.com.br/mcp/postclean
     ```
 
     Se o Grok pedir um nome, use `PostClean`.
@@ -73,7 +73,7 @@ https://app.postclean.com.br/mcp/trypost
 
 ## Autenticação
 
-O MCP do PostClean aceita **somente OAuth**: um login no navegador com o escopo `mcp:use`. Os Personal Access Tokens criados em **Configurações → API Keys** funcionam na [API REST](/api-reference/introduction), não em `/mcp/trypost`.
+O MCP do PostClean aceita **somente OAuth**: um login no navegador com o escopo `mcp:use`. Os Personal Access Tokens criados em **Configurações → API Keys** funcionam na [API REST](/api-reference/introduction), não em `/mcp/postclean`.
 
 <Warning>
   Se o Grok oferecer um campo de chave de API ou bearer token, deixe em branco e conclua o pedido de OAuth. Uma chave de API colada ali retorna `403 MCP OAuth authorization required`.
@@ -103,7 +103,7 @@ Nesses planos, os membros só conseguem adicionar um conector personalizado depo
 <Accordion title="Administrador: libere o PostClean para o time">
   1. Entre em [console.x.ai](https://console.x.ai), selecione o time e abra **Grok Business → Connectors**
   2. Clique em **+ Add Connector** → **Other**
-  3. Cole `https://app.postclean.com.br/mcp/trypost`
+  3. Cole `https://app.postclean.com.br/mcp/postclean`
   4. Conclua o login no PostClean se o Grok pedir
 
   Adicionar e remover conectores exige a permissão **Team Read-Write**. A página de [gerenciamento de conectores](https://docs.x.ai/grok/connector-management) da xAI tem o fluxo completo para administradores.
@@ -115,7 +115,7 @@ Nesses planos, os membros só conseguem adicionar um conector personalizado depo
 
 <AccordionGroup>
   <Accordion title="O Grok nunca pede para eu entrar no PostClean">
-    Talvez você tenha colado a URL errada. Use `https://app.postclean.com.br/mcp/trypost`, e não `/oauth/authorize`, nem `/api`, nem com barra no final. Remova o conector, adicione de novo e permita pop-ups para a janela do OAuth poder abrir.
+    Talvez você tenha colado a URL errada. Use `https://app.postclean.com.br/mcp/postclean`, e não `/oauth/authorize`, nem `/api`, nem com barra no final. Remova o conector, adicione de novo e permita pop-ups para a janela do OAuth poder abrir.
   </Accordion>
   <Accordion title="O conector foi adicionado, mas o Grok não chama as tools do PostClean">
     Conclua o OAuth. O Grok pode listar um servidor personalizado antes de você autorizá-lo. Abra **[grok.com/connectors](https://grok.com/connectors)**, conecte o PostClean, escolha o workspace e clique em **Autorizar** na tela do PostClean. Depois comece uma conversa **nova** e peça para ele usar o conector do PostClean.
