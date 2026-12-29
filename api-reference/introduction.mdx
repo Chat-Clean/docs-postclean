@@ -90,7 +90,15 @@ As ferramentas de escrita e de imagem com IA existem só no app web. A API não 
 
 ## Limites de requisições
 
-Cada workspace pode fazer **60 requisições por minuto**. Todas as chaves do workspace dividem esse limite. As respostas trazem `X-RateLimit-Limit` e `X-RateLimit-Remaining`.
+Os limites são os mesmos em todos os planos que incluem o recurso e valem por workspace:
+
+| Uso | Limite por workspace |
+| --- | --- |
+| API REST | 60 requisições por minuto |
+| [Servidor MCP](/knowledge-base/settings/mcp) | 120 requisições por minuto |
+| Testes e reenvios de [webhook](/knowledge-base/settings/webhooks#evento-de-teste) pelo app | 20 por minuto |
+
+Todas as chaves do workspace dividem o limite da API. As respostas trazem `X-RateLimit-Limit` e `X-RateLimit-Remaining`.
 
 Quatro chamadas que consultam a rede social diretamente também contam para um segundo limite de **60 requisições por minuto por usuário**, dividido entre as quatro e entre todos os seus workspaces: [Listar pastas do Pinterest](/api-reference/social-accounts/list-pinterest-boards), [Criar pasta do Pinterest](/api-reference/social-accounts/create-pinterest-board), [Listar canais do Discord](/api-reference/social-accounts/list-discord-channels) e [Ver dados de criador do TikTok](/api-reference/social-accounts/get-tiktok-creator-info).
 
