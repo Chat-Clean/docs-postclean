@@ -98,6 +98,9 @@ Veja [Membros e permissões](/knowledge-base/settings/members-and-permissions) e
   <Accordion title="HTTP 403: MCP OAuth authorization required">
     A requisição usou uma chave de API (Personal Access Token) ou um token OAuth sem o escopo `mcp:use`. Tire qualquer chave de API `Authorization: Bearer …` da configuração do MCP e conecte com OAuth. Para scripts e CI, use a [API REST](/api-reference/introduction) com uma chave de API (só admins do workspace), não o endpoint do MCP.
   </Accordion>
+  <Accordion title="O assistente diz que a senha foi resetada pelo suporte">
+    O suporte criou uma senha temporária para você, e o PostClean não executa nenhum pedido do assistente até você trocar essa senha. Entre no [PostClean](https://app.postclean.com.br/login) com a senha temporária e crie a sua. A conexão volta a funcionar sozinha, sem conectar de novo. Veja [Senha temporária do suporte](/knowledge-base/settings/authentication#senha-temporária-do-suporte).
+  </Accordion>
   <Accordion title="HTTP 403: Workspace access denied">
     A conexão está ligada a um workspace ao qual você não tem mais acesso. Conecte de novo e escolha um workspace do qual você faz parte.
   </Accordion>

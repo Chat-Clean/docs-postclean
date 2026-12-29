@@ -197,6 +197,7 @@ app.post('/postclean', express.raw({ type: 'application/json' }), (req, res) => 
 
 - Responda com um status `2xx` em até 15 segundos.
 - Um erro `5xx`, um `429`, um tempo esgotado ou uma falha de conexão é tentado de novo: são até 3 tentativas, a segunda 1 minuto depois e a terceira 5 minutos depois.
+- Um `302` ou `303` conta como recebido, mas o PostClean não segue o redirecionamento. Os outros redirecionamentos ficam como **Falhou**.
 - Um erro `4xx` (exceto `429`) não é tentado de novo e fica como **Falhou**.
 
 ## Histórico de envios

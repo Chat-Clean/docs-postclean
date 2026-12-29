@@ -140,7 +140,7 @@ Cada URL precisa servir o próprio arquivo. Redirecionamentos não são seguidos
 
 `reason` é um destes: `unreachable`, `type_not_allowed`, `too_large` ou `host_not_allowed`.
 
-Um item `media[].url` na criação ou na atualização é baixado do mesmo jeito: sem redirecionamentos e sem endereços de rede privada. Diferente desta chamada, uma URL que falha ali faz a requisição inteira falhar com `422`.
+Um item `media[].url` na criação ou na atualização é baixado do mesmo jeito: sem redirecionamentos e sem endereços de rede privada. Diferente desta chamada, uma URL que falha ali faz a requisição inteira falhar com `422`. Uma requisição baixa no máximo **150 URLs diferentes**, somando a mídia de todos os destinos e das respostas da thread.
 
 ## Reutilize a mídia de outro post
 
