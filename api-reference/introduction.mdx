@@ -36,6 +36,20 @@ As chaves de API autenticam apenas a API REST. O [servidor MCP](/ai/introduction
 
 As chaves de API funcionam só para **administradores do workspace**: o dono da conta e os membros marcados como administradores. Quando o dono da chave não é administrador do workspace, toda requisição retorna `403` com `Insufficient workspace permissions.`; quando ele saiu do workspace, `403` com `Workspace access denied.`. Veja [Membros e permissões](/knowledge-base/settings/members-and-permissions).
 
+### Senha resetada pelo suporte
+
+Quando o suporte reseta a senha do dono da chave, as chaves dessa pessoa ficam pausadas até ela criar a nova senha. Nesse período, toda requisição retorna `403`:
+
+```json
+{
+  "message": "A senha de quem criou esta chave de API foi resetada pelo suporte, e a chave está pausada. Ela volta a funcionar quando a pessoa entrar em https://app.postclean.com.br/login com a senha temporária e criar uma nova senha.",
+  "reason": "password_reset",
+  "login_url": "https://app.postclean.com.br/login"
+}
+```
+
+A mesma chave volta a funcionar sozinha depois disso. Trate o erro pelo campo `reason`: o texto de `message` vem no idioma do dono da chave. Veja [Senha temporária](/knowledge-base/settings/authentication#senha-temporaria-do-suporte).
+
 ### Uma chave, um workspace
 
 A chave fica presa ao workspace em que foi criada. Toda requisição age nesse workspace, qualquer que seja o workspace aberto no app, e recursos de outros workspaces respondem `404`. Para automatizar vários workspaces, crie uma chave em cada um.
@@ -62,7 +76,7 @@ A API e o [servidor MCP](/ai/introduction) fazem parte dos planos **Profissional
 
 ```json
 {
-  "message": "Your plan does not include this feature. Upgrade to use it.",
+  "message": "Este recurso não está no seu plano. Faça upgrade para usar.",
   "feature": "api",
   "upgrade_url": "https://app.postclean.com.br/settings/account/billing"
 }
@@ -100,7 +114,7 @@ A API usa os códigos de status HTTP padrão e sempre responde em JSON com um `m
 | `204` | Sucesso sem corpo (exclusões, exceto [Remover repetição do post](/api-reference/recurrence/remove-post-recurrence), e reordenação da fila) |
 | `401` | Chave de API ausente, inválida ou expirada (`Token expired.`) |
 | `402` | Sem assinatura ativa (`Active subscription required.`) |
-| `403` | Não permitido: o dono da chave não é administrador do workspace (`Insufficient workspace permissions.`), o plano não inclui o recurso (com `feature` e `upgrade_url`, veja [Recursos do plano](#recursos-do-plano)), ou a ação não é permitida para esse recurso |
+| `403` | Não permitido: o dono da chave não é administrador do workspace (`Insufficient workspace permissions.`), o plano não inclui o recurso (com `feature` e `upgrade_url`, veja [Recursos do plano](#recursos-do-plano)), a senha do dono da chave foi resetada (com `reason`, veja [Senha resetada pelo suporte](#senha-resetada-pelo-suporte)), ou a ação não é permitida para esse recurso |
 | `404` | O recurso não existe neste workspace |
 | `409` | Outra alteração no mesmo post ou na mesma fila de canal está em andamento. Repita a requisição |
 | `422` | A validação falhou, ou a ação não combina com o estado do recurso (por exemplo, editar ou excluir um post que já foi enviado) |

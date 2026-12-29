@@ -49,7 +49,7 @@ Um webhook novo começa **Ativo**. Criar ou editar um webhook não envia nenhuma
 
 Os eventos de status disparam quando o status muda, não a cada salvamento. Um post criado já agendado ou na fila envia `post.created`, com `status` igual a `scheduled`. Edições que mantêm o status (texto, mídia, etiquetas, um horário novo num post agendado) não enviam nada.
 
-Não há evento enquanto um post está sendo publicado, nem para notas, aprovações, mudanças de canal ou de membros. Posts apagados porque o [canal foi desconectado](/knowledge-base/channels/disconnecting) ou o [workspace foi excluído](/knowledge-base/settings/workspaces#excluir-um-workspace) não enviam `post.deleted`.
+Não há evento enquanto um post está sendo publicado, nem para notas, aprovações, mudanças de canal ou de membros. Posts apagados porque o [canal foi desconectado](/knowledge-base/channels/disconnecting) ou o [workspace foi excluído](/knowledge-base/settings/workspaces#excluir-um-workspace) não enviam `post.deleted`. Posts importados da rede não enviam `post.created` nem `post.deleted`.
 
 ## Receber uma entrega
 
@@ -134,21 +134,35 @@ Em todos os eventos, menos `post.deleted`, `data` é o post no momento do evento
 | `status` | `draft`, `pending_approval`, `scheduled`, `publishing`, `published`, `partially_published` ou `failed` |
 | `created_via` | `web`, `api`, `mcp`, `repurpose` ou `null` |
 | `content` | Texto do post. Pode conter HTML do editor, ou estar vazio |
-| `scheduled_at`, `published_at`, `created_at`, `updated_at` | ISO 8601, ou `null`. `published_at` é quando a rede publicou o post; `updated_at` só muda quando o próprio post é editado, não quando ele é publicado |
+| `scheduled_at`, `published_at`, `created_at`, `updated_at` | ISO 8601, ou `null`. `published_at` é quando o PostClean confirmou a publicação; `updated_at` muda em qualquer alteração do post, inclusive de status |
 | `author` | `{ id, name }`, ou `null` |
 | `workspace` | `{ id, name }` |
 | `labels` | `{ id, name, color }[]` |
 | `media` | Veja a tabela de mídia abaixo |
-| `publish_status` | Estado da publicação na rede: `pending`, `publishing`, `retrying`, `pending_review`, `published`, `failed` ou `rejected` |
+| `platforms` | O canal do post, numa lista. Veja a tabela abaixo |
+
+### Canal (`platforms[]`)
+
+Cada post sai em um canal, então a lista tem um item. Só posts antigos têm mais de um.
+
+| Campo | Descrição |
+|-------|-----------|
+| `id` | Id desta publicação |
 | `social_account_id` | Id do canal |
 | `platform` | Por exemplo `linkedin`, `x`, `instagram-facebook` |
 | `content_type` | Por exemplo `linkedin_post`, `instagram_reel` |
+| `enabled` | Se o canal faz parte do post |
+| `status` | Estado da publicação na rede: `pending`, `publishing`, `retrying`, `pending_review`, `published`, `failed` ou `rejected` |
 | `platform_post_id` | Id na rede, ou `null` |
 | `platform_url` | Link para o post publicado, ou `null` |
+| `published_at` | Quando saiu neste canal, em ISO 8601, ou `null` |
 | `error_message` | Por que a publicação falhou, ou `null` |
+| `error_context` | Detalhes da falha, ou `null` |
 | `display_name`, `display_username`, `display_avatar` | O canal como estava quando o post foi salvo |
 | `meta` | Configurações do post para a rede (veja [Publicação](/api-reference/guides/posting)) |
 | `social_account` | `{ id, platform, display_name, username, status }`, ou `null`. Nunca inclui tokens |
+
+O link do post publicado, por exemplo, fica em `data.platforms[0].platform_url`.
 
 ### Mídia
 

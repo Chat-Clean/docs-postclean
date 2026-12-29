@@ -230,7 +230,7 @@ Qualquer membro pode gerenciar assinaturas. Uma assinatura nunca entra num post 
 
 ## Webhooks
 
-Só admins. Cada entrega é um `POST` em JSON assinado com HMAC-SHA256 do corpo; o resultado em hexadecimal vai no cabeçalho `X-Webhook-Signature`. Depois de 5 falhas seguidas, o webhook é pausado e o dono da conta recebe um e-mail. Eventos: `post.created`, `post.scheduled`, `post.unscheduled`, `post.published`, `post.failed`, `post.deleted`. Veja [Webhooks](/knowledge-base/settings/webhooks).
+Só admins. Cada entrega é um `POST` em JSON assinado com HMAC-SHA256 do corpo; o resultado em hexadecimal vai no cabeçalho `X-Webhook-Signature`. Depois de 5 falhas seguidas, o webhook é pausado e o dono da conta recebe um e-mail. Eventos: `post.created`, `post.scheduled`, `post.unscheduled`, `post.published`, `post.partially_published`, `post.failed`, `post.deleted`. Veja [Webhooks](/knowledge-base/settings/webhooks).
 
 | Ferramenta | O que faz | Principais argumentos |
 |------|--------------|---------------|
